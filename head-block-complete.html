@@ -1,0 +1,572 @@
+<meta name="robots" content="index, follow">
+<meta name="author" content="Sanjay Kumar Monu">
+<meta name="publisher" content="SketchWeb">
+<meta name="indexnow-key" content="cb06000da67340cebfb75df47fcbdfeb">
+
+<link rel="icon" type="image/png" sizes="16x16" href="https://micro.sketchweb.net/uploads/2026/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://micro.sketchweb.net/uploads/2026/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://micro.sketchweb.net/uploads/2026/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://micro.sketchweb.net/uploads/2026/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://micro.sketchweb.net/uploads/2026/apple-touch-icon.png">
+<meta name="msapplication-TileImage" content="https://micro.sketchweb.net/uploads/2026/38544be679.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="B+9iuL6nmjmYyG6tCa3IlA" async></script>
+
+<style>
+/* ─────────────────────────────────────────────
+   HEAD-ONLY STYLES
+   Visual styling lives in style.css.
+   This block handles ONLY:
+   1. JS-injected elements (author line, read badge)
+   2. Fixed-position UI (share bar, scroll dot)
+   3. Share quote tooltip
+   ───────────────────────────────────────────── */
+
+/* Author line — injected by JS after the title */
+.author-line {
+  font-size: 0.82rem;
+  margin: 0.5rem 0 1rem;
+  color: var(--ink-muted, #6b6b6b);
+  font-family: "Work Sans", system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.author-line a {
+  color: var(--ink-soft, #3a3a3a);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.author-line a:hover {
+  color: var(--accent, #f26522);
+}
+
+/* Read badge — injected by JS next to date */
+.read-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--surface, #f8f8f6);
+  border: 1px solid var(--rule, rgba(0,0,0,0.07));
+  color: var(--ink-muted, #6b6b6b);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Share bar — fixed bottom center */
+#share-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 9999;
+  padding: 6px 10px;
+  background: var(--bg, #ffffff);
+  border: 1px solid var(--rule, rgba(0,0,0,0.07));
+  border-radius: 999px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+}
+
+#share-bar a,
+#share-bar button {
+  background: transparent;
+  color: var(--ink-muted, #6b6b6b);
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+#share-bar a:hover,
+#share-bar button:hover {
+  color: var(--accent, #f26522);
+  background: rgba(242,101,34,0.08);
+  border-radius: 50%;
+}
+
+/* Scroll progress dot */
+#scroll-dot {
+  position: fixed;
+  right: 20px;
+  bottom: 50%;
+  transform: translateY(50%);
+  width: 4px;
+  height: 72px;
+  background: var(--rule, rgba(0,0,0,0.07));
+  border-radius: 2px;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+#scroll-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: var(--accent, #f26522);
+  border-radius: 2px;
+  transition: height 0.15s ease;
+}
+
+/* Back to top */
+#top-btn {
+  position: fixed;
+  bottom: 72px;
+  right: 20px;
+  background: var(--bg, #ffffff);
+  color: var(--ink-muted, #6b6b6b);
+  border: 1px solid var(--rule, rgba(0,0,0,0.07));
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: none;
+  cursor: pointer;
+  z-index: 9998;
+  font-size: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#top-btn:hover {
+  color: var(--accent, #f26522);
+  border-color: rgba(242,101,34,0.3);
+}
+
+/* Share quote tooltip — appears on text selection */
+#skw-share-tip {
+  position: absolute;
+  display: none;
+  padding: 5px 12px;
+  background: var(--ink, #111);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: "Work Sans", system-ui, sans-serif;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 10000;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  transition: opacity 0.15s ease;
+  user-select: none;
+}
+
+#skw-share-tip:hover { opacity: 0.85; }
+</style>
+
+<div id="share-bar" hidden>
+  <button id="share-native" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button>
+  <a id="share-x" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share on X"><i class="fab fa-x-twitter"></i></a>
+  <a id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+  <a id="share-mastodon" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share on Mastodon"><i class="fab fa-mastodon"></i></a>
+</div>
+<div id="scroll-dot"><div id="scroll-progress"></div></div>
+<button id="top-btn" aria-label="Back to top">&uarr;</button>
+<div id="skw-share-tip">Share on X</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+  const isPost = /^\/\d{4}\/\d{2}\//.test(location.pathname);
+  const article = document.querySelector(".e-content, .post-content, .h-entry, article");
+  if (!isPost || !article) return;
+
+  // ── Helpers ──
+  const norm = s => s.trim().toLowerCase().replace(/[^\w\s]/g, "");
+  const slugify = s =>
+    s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
+  const titleEl = document.querySelector("h1.p-name, h2.p-name, article h1, article h2");
+  const postTitle = (titleEl?.textContent || document.title).trim();
+
+  // ── 1. AUTHOR LINE & READ TIME ──
+  if (titleEl) {
+    if (!document.querySelector(".author-line")) {
+      const al = document.createElement("div");
+      al.className = "author-line";
+      al.innerHTML =
+        'Written by – <a href="https://sketchweb.net/author/sanjay/" rel="author">Sanjay Kumar Monu</a>';
+      titleEl.insertAdjacentElement("afterend", al);
+    }
+    const timeEl = document.querySelector("time, .post-date, .published");
+    if (timeEl) {
+      const words = article.innerText.trim().split(/\s+/).length;
+      const mins = Math.max(1, Math.round(words / 200));
+      const badge = document.createElement("span");
+      badge.className = "read-badge";
+      badge.textContent = mins + " min read";
+      timeEl.insertAdjacentElement("afterend", badge);
+    }
+  }
+
+  // ── 2. TABLE OF CONTENTS ──
+  const headings = [...article.querySelectorAll("h2, h3")].filter(
+    h => h.textContent.trim().length
+  );
+  let tocLinks = [];
+
+  if (headings.length >= 2) {
+    const toc = document.createElement("section");
+    toc.className = "skw-toc";
+    toc.innerHTML = '<details><summary>On this page</summary><nav><ul></ul></nav></details>';
+    const list = toc.querySelector("ul");
+
+    headings.forEach(h => {
+      if (!h.id) h.id = slugify(h.textContent);
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent.trim();
+      a.addEventListener("click", e => {
+        e.preventDefault();
+        document.getElementById(h.id).scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", "#" + h.id);
+      });
+      li.appendChild(a);
+      list.appendChild(li);
+      tocLinks.push(a);
+    });
+
+    const authorLine = document.querySelector(".author-line");
+    if (authorLine) authorLine.insertAdjacentElement("afterend", toc);
+    else article.prepend(toc);
+  }
+
+  // ── 3. CONTENT CARDS (KT / DYK / FAQ) ──
+  headings.forEach(h => {
+    const txt = norm(h.textContent);
+    const isKT = ["key takeaways", "key takeaway", "key insights"].includes(txt);
+    const isDYK = ["did you know", "quick facts"].includes(txt);
+    const isFAQ = ["faqs", "faq", "frequently asked questions"].includes(txt);
+    if (!isKT && !isDYK && !isFAQ) return;
+
+    const box = document.createElement("section");
+    box.className = "skw-box " + (isKT ? "kt-box" : isDYK ? "info-box" : "faq-box");
+    if (h.id) box.id = h.id;
+
+    const head = document.createElement("div");
+    head.className = "box-head";
+    head.textContent = isKT ? "Key Takeaways" : isDYK ? "Did You Know?" : "FAQs";
+
+    if (isKT) {
+      const copyBtn = document.createElement("button");
+      copyBtn.className = "kt-copy";
+      copyBtn.textContent = "Copy";
+      copyBtn.addEventListener("click", () => {
+        const items = [...box.querySelectorAll("li")]
+          .map(li => "\u2022 " + li.innerText.trim())
+          .join("\n");
+        navigator.clipboard.writeText("Key Takeaways\n\n" + items);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => (copyBtn.textContent = "Copy"), 1200);
+      });
+      head.appendChild(copyBtn);
+    }
+    box.appendChild(head);
+
+    if (isFAQ) {
+      let cursor = h.nextElementSibling;
+      while (cursor && cursor.tagName !== "H2") {
+        if (cursor.tagName === "H3") {
+          const det = document.createElement("details");
+          const sum = document.createElement("summary");
+          sum.textContent = cursor.textContent.trim();
+          det.appendChild(sum);
+          let next = cursor.nextElementSibling;
+          cursor.remove();
+          const ans = document.createElement("div");
+          ans.className = "answer";
+          while (next && next.tagName !== "H3" && next.tagName !== "H2") {
+            const after = next.nextElementSibling;
+            if (next.matches("p, ul, ol, blockquote")) ans.appendChild(next);
+            else break;
+            next = after;
+          }
+          det.appendChild(ans);
+          box.appendChild(det);
+          cursor = next;
+          continue;
+        }
+        const nxt = cursor.nextElementSibling;
+        if (cursor.matches("p, ul, ol, blockquote")) box.appendChild(cursor);
+        cursor = nxt;
+      }
+    } else {
+      let next = h.nextElementSibling;
+      while (next && !/^H[1-6]$/.test(next.tagName)) {
+        const nx = next.nextElementSibling;
+        if (next.matches("ul, ol, p, blockquote")) box.appendChild(next);
+        next = nx;
+      }
+    }
+    h.replaceWith(box);
+  });
+
+  // ── 4. SCROLL SPY ──
+  if (tocLinks.length) {
+    const sections = document.querySelectorAll(".skw-box, h2, h3");
+    const map = new Map(
+      [...sections].map(s => [s.id, tocLinks.find(a => a.getAttribute("href") === "#" + s.id)])
+    );
+    const io = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            tocLinks.forEach(a => a.classList.remove("active"));
+            const link = map.get(entry.target.id);
+            if (link) link.classList.add("active");
+          }
+        });
+      },
+      { rootMargin: "0px 0px -70% 0px", threshold: 0.1 }
+    );
+    sections.forEach(s => { if (s.id) io.observe(s); });
+  }
+
+  // ── 5. SHARE BAR ──
+  const canonical = document.querySelector('link[rel="canonical"]')?.href || location.href;
+  const encUrl = encodeURIComponent(canonical);
+  const encTitle = encodeURIComponent(postTitle);
+
+  document.getElementById("share-x").href =
+    "https://twitter.com/intent/tweet?url=" + encUrl + "&text=" + encTitle;
+  document.getElementById("share-linkedin").href =
+    "https://www.linkedin.com/sharing/share-offsite/?url=" + encUrl;
+  document.getElementById("share-mastodon").href =
+    "https://tootpick.org/?text=" + encTitle + "%20" + encUrl;
+
+  const nativeBtn = document.getElementById("share-native");
+  if (navigator.share)
+    nativeBtn.addEventListener("click", () =>
+      navigator.share({ title: postTitle, url: canonical }).catch(() => {})
+    );
+  else nativeBtn.style.display = "none";
+  document.getElementById("share-bar").hidden = false;
+
+  // ── 6. HIGHLIGHT-TO-SHARE (subtle tooltip, no confirm dialog) ──
+  const tip = document.getElementById("skw-share-tip");
+  let tipTimeout;
+
+  document.addEventListener("mouseup", e => {
+    clearTimeout(tipTimeout);
+    const sel = window.getSelection();
+    const text = sel.toString().trim();
+    if (text.length < 30 || !article.contains(sel.anchorNode)) {
+      tip.style.display = "none";
+      return;
+    }
+    const rect = sel.getRangeAt(0).getBoundingClientRect();
+    tip.style.left = rect.left + rect.width / 2 - 50 + window.scrollX + "px";
+    tip.style.top = rect.top - 36 + window.scrollY + "px";
+    tip.style.display = "block";
+    tip.onclick = () => {
+      window.open(
+        "https://twitter.com/intent/tweet?text=" +
+          encodeURIComponent(text) + "%20" + encUrl,
+        "_blank"
+      );
+      tip.style.display = "none";
+    };
+    tipTimeout = setTimeout(() => (tip.style.display = "none"), 6000);
+  });
+
+  document.addEventListener("mousedown", () => (tip.style.display = "none"));
+
+  // ── 7. SCROLL PROGRESS + BACK-TO-TOP ──
+  const topBtn = document.getElementById("top-btn");
+  const scrollProgress = document.getElementById("scroll-progress");
+
+  window.addEventListener("scroll", () => {
+    const d = document.documentElement;
+    const pct = (d.scrollTop / (d.scrollHeight - d.clientHeight)) * 100;
+    scrollProgress.style.height = pct + "%";
+    topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+  }, { passive: true });
+
+  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  // ── 8. KEYWORDS META ──
+  const metaKeywords = headings
+    .map(h => h.textContent.trim())
+    .filter(t => !/^key\s*takeaways?$/i.test(t))
+    .slice(0, 15);
+  if (metaKeywords.length) {
+    let meta = document.querySelector('meta[name="keywords"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "keywords");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", [...new Set(metaKeywords)].join(", "));
+  }
+
+  // ── 9. STRUCTURED DATA (Article + FAQ + HowTo) ──
+  const addJson = obj => {
+    const s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.textContent = JSON.stringify(obj);
+    document.head.appendChild(s);
+  };
+
+  // FAQ Schema
+  const faqs = Array.from(document.querySelectorAll(".faq-box details"));
+  if (faqs.length) {
+    const entities = faqs
+      .map(d => ({
+        "@type": "Question",
+        name: (d.querySelector("summary")?.textContent || "").trim(),
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: (d.querySelector(".answer")?.textContent || "").trim()
+        }
+      }))
+      .filter(q => q.name);
+    if (entities.length)
+      addJson({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: entities });
+  }
+
+  // Article Schema
+  const desc =
+    document.querySelector('meta[name="description"]')?.content ||
+    article.innerText.slice(0, 160).trim();
+  const image = document.querySelector('meta[property="og:image"]')?.content || "";
+  const siteURL = location.origin + "/";
+
+  addJson({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": siteURL + "#organization",
+        name: "SketchWeb",
+        url: "https://sketchweb.net/",
+        logo: {
+          "@type": "ImageObject",
+          url: "https://sketchweb.net/wp-content/uploads/2023/11/Sketchweb-Logo-Dark.png"
+        }
+      },
+      {
+        "@type": "Article",
+        mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+        headline: postTitle,
+        description: desc,
+        image: image,
+        datePublished:
+          document.querySelector("time")?.getAttribute("datetime") || new Date().toISOString(),
+        author: {
+          "@type": "Person",
+          name: "Sanjay Kumar Monu",
+          url: "https://sketchweb.net/author/sanjay/"
+        },
+        publisher: { "@id": siteURL + "#organization" }
+      }
+    ]
+  });
+
+  // HowTo Schema
+  if (/^\s*how[-\s]?to\b/i.test(postTitle)) {
+    const stepsH2 = [...document.querySelectorAll("h2")].find(h =>
+      /step[-\s]?by[-\s]?step|instructions|steps?/.test(h.textContent.toLowerCase())
+    );
+    if (stepsH2) {
+      const steps = [];
+      let curr = stepsH2.nextElementSibling;
+      while (curr && curr.tagName !== "H2") {
+        if (curr.tagName === "H3") {
+          const stepName = curr.textContent.replace(/^step\s*\d+[:.)\-]?\s*/i, "").trim();
+          let dirText = "";
+          let n = curr.nextElementSibling;
+          while (n && n.tagName !== "H3" && n.tagName !== "H2") {
+            if (n.matches("p, li")) dirText += n.innerText.trim() + " ";
+            n = n.nextElementSibling;
+          }
+          steps.push({
+            "@type": "HowToStep",
+            name: stepName,
+            url: canonical + "#" + curr.id,
+            itemListElement: [{ "@type": "HowToDirection", text: dirText.trim() }]
+          });
+        }
+        curr = curr.nextElementSibling;
+      }
+      if (steps.length)
+        addJson({
+          "@context": "https://schema.org",
+          "@type": "HowTo",
+          name: postTitle,
+          description: desc,
+          step: steps
+        });
+    }
+  }
+
+  // ── 10. INDEXNOW PING (deferred) ──
+  setTimeout(() => {
+    if (!sessionStorage.getItem("indexnow_" + canonical)) {
+      fetch("https://api.indexnow.org/indexnow", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          host: location.hostname,
+          key: "cb06000da67340cebfb75df47fcbdfeb",
+          urlList: [canonical]
+        })
+      })
+        .then(() => sessionStorage.setItem("indexnow_" + canonical, "true"))
+        .catch(() => {});
+    }
+  }, 5000);
+
+  // ── 11. RECENT POSTS ──
+  const catAnchor = document.querySelector('a[href^="/categories/"]');
+  if (catAnchor) {
+    try {
+      const res = await fetch(catAnchor.href);
+      if (res.ok) {
+        const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+        const links = Array.from(
+          doc.querySelectorAll('ul.post-list a.u-url, a[href^="/20"]')
+        ).slice(0, 5);
+        if (links.length) {
+          const box = document.createElement("section");
+          box.className = "skw-box";
+          box.innerHTML =
+            '<div class="box-head">Recent in this category</div><ul class="recent-list"></ul>';
+          const ul = box.querySelector(".recent-list");
+          links.forEach(a => {
+            if (a.href === canonical) return;
+            const li = document.createElement("li");
+            li.className = "recent-item";
+            li.innerHTML =
+              '<a href="' + a.href + '"><span class="recent-title">' +
+              a.textContent.trim() + "</span></a>";
+            ul.appendChild(li);
+          });
+          article.insertAdjacentElement("afterend", box);
+        }
+      }
+    } catch (e) {}
+  }
+});
+</script>
